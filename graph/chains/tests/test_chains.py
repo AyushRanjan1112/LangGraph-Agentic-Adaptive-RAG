@@ -4,9 +4,12 @@
 
 from dotenv import load_dotenv
 
+from pprint import pprint
+
 load_dotenv()
 
 from graph.chains.retrieval_grader import GradeDocuments, retrieval_grader
+from graph.chains.generation import generation_chain
 from ingestion import retriever
 
 
@@ -33,3 +36,11 @@ def test_retrieval_grader_answer_no() -> None:
 
     assert res.binary_score == "no"
 
+
+def test_generation_chain() -> None:
+    question = "agent memory"
+    docs = retriever.invoke(question)
+    generation = generation_chain.invoke(
+        {"question": question, "context": docs}
+    )
+    print(generation)
