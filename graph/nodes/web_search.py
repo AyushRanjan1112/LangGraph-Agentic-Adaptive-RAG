@@ -14,9 +14,10 @@ web_search_tool = TavilySearch(max_results=3)
 def web_search(state: GraphState) -> Dict[str, Any]:
     print("---WEB SEARCH---")
     question = state["question"]
-    documents = state["documents"]
+    # "documents" is not populated yet if the router sent us straight to web search
+    documents = state["documents"] if "documents" in state else None
 
-    tavily_results = web_search_tool.invoke({"query": question})
+    tavily_results = web_search_tool.invoke({"query": question})["results"]
     joined_tavily_result = "\n".join(
         [tavily_result["content"] for tavily_result in tavily_results]
     )
@@ -25,7 +26,6 @@ def web_search(state: GraphState) -> Dict[str, Any]:
         documents.append(web_results)
     else:
         documents = [web_results]
-
     return {"documents": documents, "question": question}
 
 
