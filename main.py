@@ -1,9 +1,9 @@
 from dotenv import load_dotenv
 
-load_dotenv()  
+load_dotenv()
 
 from graph.graph import app
 
 if __name__ == "__main__":
-    print("Hello from Corrective RAG!")
-    print(app.invoke(input={"question": "what is agent memory?"}))
+    print("Hello from Adaptive RAG!")
+    print(app.invoke(input={"question": "How to make a pizza?"}))
