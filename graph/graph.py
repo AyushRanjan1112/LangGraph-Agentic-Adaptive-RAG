@@ -7,13 +7,11 @@ from graph.nodes import generate, grade_documents, retrieve, web_search
 from graph.chains.router import question_router, RouteQuery
 from graph.state import GraphState
 
-
 load_dotenv()  # Load environment variables from .env file
 
 
 def decide_to_generate(state):
     print("---ASSESS GRADED DOCUMENTS---")
-
 
     if state["web_search"]:
         print(
@@ -23,6 +21,7 @@ def decide_to_generate(state):
     else:
         print("---DECISION: GENERATE---")
         return GENERATE
+
 
 def route_question(state: GraphState) -> str:
     print("---ROUTE QUESTION---")
@@ -34,6 +33,7 @@ def route_question(state: GraphState) -> str:
     elif source.datasource == "vectorstore":
         print("---ROUTE QUESTION TO RAG---")
         return RETRIEVE
+
 
 workflow = StateGraph(GraphState)
 

@@ -35,5 +35,7 @@ doc_splits = text_splitter.split_documents(docs_list)
 retriever = Chroma(
     collection_name="rag-chroma",
     persist_directory="./.chroma",
-    embedding_function=OllamaEmbeddings(model="qwen3-embedding:0.6b", base_url="http://localhost:11434"),
+    embedding_function=OllamaEmbeddings(
+        model="qwen3-embedding:0.6b", base_url="http://localhost:11434"
+    ),
 ).as_retriever()

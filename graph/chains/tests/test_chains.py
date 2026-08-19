@@ -1,5 +1,5 @@
 # in order to run the tests, run the following command in the terminal:
-# uv run python -m pytest . -s -v     
+# uv run python -m pytest . -s -v
 
 
 from dotenv import load_dotenv
@@ -23,8 +23,8 @@ def test_retrieval_grader_answer_yes() -> None:
         {"question": question, "document": doc_txt}
     )
 
-
     assert res.binary_score == "yes"
+
 
 def test_retrieval_grader_answer_no() -> None:
     question = "agent memory"
@@ -41,9 +41,7 @@ def test_retrieval_grader_answer_no() -> None:
 def test_generation_chain() -> None:
     question = "agent memory"
     docs = retriever.invoke(question)
-    generation = generation_chain.invoke(
-        {"question": question, "context": docs}
-    )
+    generation = generation_chain.invoke({"question": question, "context": docs})
     print(generation)
 
 
@@ -52,6 +50,7 @@ def test_router_to_vectorstore() -> None:
 
     res: RouteQuery = question_router.invoke({"question": question})
     assert res.datasource == "vectorstore"
+
 
 def test_router_to_websearch() -> None:
     question = "how to make a pizza"

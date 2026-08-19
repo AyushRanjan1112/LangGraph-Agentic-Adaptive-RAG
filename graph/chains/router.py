@@ -5,7 +5,6 @@ from pydantic import BaseModel, Field
 from langchain_ollama import ChatOllama
 
 
-
 class RouteQuery(BaseModel):
     """Route a user query to the most relevant datasource."""
 
@@ -13,6 +12,7 @@ class RouteQuery(BaseModel):
         ...,
         description="Given a user question choose to route it to web search or a vectorstore.",
     )
+
 
 llm = ChatOllama(model="qwen3:1.7b", temperature=0)
 structured_llm_router = llm.with_structured_output(RouteQuery)
@@ -28,4 +28,3 @@ route_prompt = ChatPromptTemplate.from_messages(
 )
 
 question_router = route_prompt | structured_llm_router
-    
